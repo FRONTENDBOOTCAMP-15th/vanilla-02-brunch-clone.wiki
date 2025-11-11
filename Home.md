@@ -20,7 +20,7 @@ FrontEnd BootCamp 2조의 브런치스토리 Wiki에 오신걸 환영합니다.
 #### 커밋 메시지
 
 - `feature:`, `fix:`, `docs:`, `style:`, ...
-  ex ) 이슈 브랜치명 → feature-이슈번호(#101)-기능설명(home)
+  ex ) 이슈 브랜치명 → feature-이슈번호(#1)-기능설명(home)
 
 
 #### 파일 구조
