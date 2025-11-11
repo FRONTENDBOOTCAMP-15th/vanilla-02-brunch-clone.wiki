@@ -7,7 +7,7 @@ FrontEnd BootCamp 2조의 브런치스토리 Wiki에 오신걸 환영합니다.
 
 | 역할   | 이름   | GitHub 주소                                     |
 | ------ | ------ | ----------------------------------------------- |
-| 👑PM | 김채희 | [realchainjul](https://github.com/realchainjul) |
+| 👑PM | 김채희 | [dduwalgi](https://github.com/dduwalgi) |
 | 👤PL | 방명규 | [matthewb2](https://github.com/matthewb2)           |
 | 👤발표 | 박지섭 | [Jisub24](https://github.com/Jisub24) |
 | 👤서기 | 김여경 | [kyk9412](https://github.com/kyk9412)       |
