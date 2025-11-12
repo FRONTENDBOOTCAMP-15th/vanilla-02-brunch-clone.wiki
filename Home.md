@@ -169,30 +169,17 @@ function calculateTotal(items: number[]): number {
 ```text
 /project-root
 |
-├── index.html
-├── /assets
-│   ├── /images
-│   ├── /fonts
-│   └── /icons
-│
-├── /css
-│   └── main.css
-│
-├── /js
-│   ├── app.js
-│   └── utils.js
-│
-├── /components
-│   ├── header.js
-│   └── card.js
-|
+├── /public
+|   |__/font
+| 
 |__ /src
 |   |__/style
 |        |__base.css
 |        |__reset.css
 |        
-└── /docs
-    └── CONVENTION.md
+|   |__/common
+|   |__/pages
+├── index.html
 ```
 
 ---
