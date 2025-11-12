@@ -185,7 +185,11 @@ function calculateTotal(items: number[]): number {
 ├── /components
 │   ├── header.js
 │   └── card.js
-│
+|
+|__ /src
+|   |__/style
+|        |__base.css
+|        
 └── /docs
     └── CONVENTION.md
 ```
