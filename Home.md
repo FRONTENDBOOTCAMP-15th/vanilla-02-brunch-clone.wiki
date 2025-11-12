@@ -23,26 +23,6 @@ FrontEnd BootCamp 2조의 브런치스토리 Wiki에 오신걸 환영합니다.
   ex ) 이슈 브랜치명 → [feature-이슈번호-기능설명]feature-01-home
 
 
-#### 파일 구조
-
-```bash
-/dist
-/public
-  /font
-/src
-  /images
-  /html # 할당된 컴포넌트 작업 html / ex) header.html
-  /css # 할당된 컴포넌트 작업 css / ex) header.css
-  /ts # 할당된 ts 작업
-  /main.ts
-  /style.css # 병합될 메인 css
-/index.html # 병합될 메인 html
-```
-
-#### class 네이밍
-
-- `kebab-case` 사용
-
 ### 코드 스타일(자동화)
 
 - 포매터: Prettier
