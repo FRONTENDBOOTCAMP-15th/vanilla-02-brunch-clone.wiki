@@ -60,40 +60,5 @@ ajax 호출하는 함수 공통으로 작성
 ```
 
 ## 파일 및 폴더 네이밍
-노션 회의록 참조
----
+- 노션 회의록 참조
 
-## 10. 포맷팅 도구 기본 설정 예시
-
-### .editorconfig
-```ini
-root = true
-
-[*]
-indent_style = space
-indent_size = 2
-end_of_line = lf
-charset = utf-8
-trim_trailing_whitespace = true
-insert_final_newline = true
-```
-
-### .prettierrc
-```json
-{
-  "semi": true,
-  "singleQuote": true,
-  "tabWidth": 2,
-  "trailingComma": "es5",
-  "printWidth": 100
-}
-```
-
----
-
-## 11. 참고 문서
-
-- MDN Web Docs: https://developer.mozilla.org/en-US/docs/Learn/HTML
-- Google HTML/CSS Style Guide: https://google.github.io/styleguide/htmlcssguide.html
-- Airbnb JavaScript Style Guide: https://github.com/airbnb/javascript
-- TypeScript Coding Guidelines: https://github.com/microsoft/TypeScript/wiki/Coding-guidelines
