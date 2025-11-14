@@ -43,6 +43,9 @@ FrontEnd BootCamp 2조의 브런치스토리 Wiki에 오신걸 환영합니다.
 |   |__/font
 | 
 |__ /src
+|   |__/assets
+|        |__/icon
+|        |__/img
 |   |__/style
 |        |__base.css
 |        |__reset.css
