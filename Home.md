@@ -56,5 +56,5 @@ FrontEnd BootCamp 2조의 브런치스토리 Wiki에 오신걸 환영합니다.
 ```
 
 ## 파일 및 폴더 네이밍
-- 노션 회의록 참조[(https://www.notion.so/2-2a773873401a80e19aa2fb633dff7a87)]
+- 노션 회의록 참조[](https://www.notion.so/2-2a773873401a80e19aa2fb633dff7a87)
 
