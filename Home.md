@@ -64,6 +64,8 @@ FrontEnd BootCamp 2조의 브런치스토리 Wiki에 오신걸 환영합니다.
 ## 개발 가이드
 -로그인 함수 호출방법
 loginUser('이메일', '패스워드')
+
+구현코드
 ```
  try {
     const result = await loginUser('w1@market.com', '11111111');
@@ -83,5 +85,22 @@ loginUser('이메일', '패스워드')
     }
   } catch (e) {
     console.error(e);
+  }
+```
+--- 로그인 함수를 호출한 다음에는 세션스토리지에 저장된 객체를 변수로 가져옴
+예) const user = getUser();
+
+구현코드
+```
+private getUser(): User | null {
+    const name = sessionStorage.getItem('userName');
+    const token = sessionStorage.getItem('accessToken');
+
+    if (!name || !token) return null;
+
+    return {
+      name,
+      avatarUrl: 'https://via.placeholder.com/50',
+    };
   }
 ```
