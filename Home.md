@@ -60,3 +60,27 @@ FrontEnd BootCamp 2조의 브런치스토리 Wiki에 오신걸 환영합니다.
 
 ## 배포
 -[instance-brunch.netlify.app](https://instance-brunch.netlify.app/)
+
+## 개발 가이드
+-로그인 함수 호출방법
+loginUser('이메일', '패스워드')
+
+ try {
+    const result = await loginUser('w1@market.com', '11111111');
+    if (result) {
+      console.log('로그인 성공:', result.item.name);
+      console.log('액세스 토큰:', result.item.token.accessToken);
+
+      // 세션스토리지에 토큰 저장
+      sessionStorage.setItem('accessToken', result.item.token.accessToken);
+      sessionStorage.setItem('refreshToken', result.item.token.refreshToken);
+      sessionStorage.setItem('userName', result.item.name);
+      // 로컬스토리지에도 동일한 토큰 저장
+      localStorage.setItem('accessToken', result.item.token.accessToken);
+      localStorage.setItem('refreshToken', result.item.token.refreshToken);
+      localStorage.setItem('userName', result.item.name);
+
+    }
+  } catch (e) {
+    console.error(e);
+  }
