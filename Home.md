@@ -108,6 +108,7 @@ private getUser(): User | null {
 
 type.ts 파일 수정 코드
 ``` tsx
+
 export interface APIError {
   ok: 0;
   message: string;
@@ -183,6 +184,10 @@ export interface UserInfo {
     job: string;
     biography: string;
     keyword: string[];
+  };
+  bookmark: {      
+      users: number;
+      posts: number;
   };
   createdAt: string;
   updatedAt: string;
@@ -262,6 +267,6 @@ export type LoginResponse =
     }
   | APIError;
 
-// 요청 타입 정의
+//
 
 ```
