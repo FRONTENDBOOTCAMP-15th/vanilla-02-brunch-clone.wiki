@@ -64,7 +64,7 @@ FrontEnd BootCamp 2조의 브런치스토리 Wiki에 오신걸 환영합니다.
 ## 개발 가이드
 -로그인 함수 호출방법
 loginUser('이메일', '패스워드')
-
+```
  try {
     const result = await loginUser('w1@market.com', '11111111');
     if (result) {
@@ -84,3 +84,4 @@ loginUser('이메일', '패스워드')
   } catch (e) {
     console.error(e);
   }
+```
