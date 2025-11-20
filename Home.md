@@ -67,49 +67,7 @@ loginUser('이메일', '패스워드')
 
 구현코드
 ```
- try {
-    const result = await loginUser('w1@market.com', '11111111');
-    if (result) {
-      console.log('로그인 성공:', result.item.name);
-      console.log('액세스 토큰:', result.item.token.accessToken);
-
-      // 세션스토리지에 토큰 저장
-      sessionStorage.setItem('accessToken', result.item.token.accessToken);
-      sessionStorage.setItem('refreshToken', result.item.token.refreshToken);
-      sessionStorage.setItem('userName', result.item.name);
-      // 로컬스토리지에도 동일한 토큰 저장
-      localStorage.setItem('accessToken', result.item.token.accessToken);
-      localStorage.setItem('refreshToken', result.item.token.refreshToken);
-      localStorage.setItem('userName', result.item.name);
-
-    }
-  } catch (e) {
-    console.error(e);
-  }
-```
---- 로그인 함수를 호출한 다음에는 세션스토리지에 저장된 객체를 변수로 가져옴
-예) const user = getUser();
-
-구현코드
-```
-private getUser(): User | null {
-    const name = sessionStorage.getItem('userName');
-    const token = sessionStorage.getItem('accessToken');
-
-    if (!name || !token) return null;
-
-    return {
-      name,
-      avatarUrl: 'https://via.placeholder.com/50',
-    };
-  }
-```
-
-
-type.ts 파일 수정 코드
-``` tsx
-
-export interface APIError {
+ export interface APIError {
   ok: 0;
   message: string;
 }
@@ -181,13 +139,13 @@ export interface UserInfo {
   loginType: string;
   image: string;
   extra: {
-    job: string;
-    biography: string;
+    job?: string;
+    biography?: string;
     keyword: string[];
   };
-  bookmark: {      
-      users: number;
-      posts: number;
+  bookmark: {
+    users: number;
+    posts: number;
   };
   createdAt: string;
   updatedAt: string;
@@ -263,10 +221,70 @@ export type UserResponse =
 export type LoginResponse =
   | {
       ok: 1;
-      item: LoginUser;
+      item: UserInfo;
     }
   | APIError;
 
-//
+// 좋아요/구독 추가
+
+export type BookmarkType = 'user' | 'post';
+
+export type BookmarkLikeReq = {
+  target_id: number; // 북마크한 대상 사용자의 id
+  is_like?: boolean;
+};
+
+// 공통 북마크 row 기본 정보
+export interface BaseBookmarkItem {
+  _id: number; // 북마크 자체 id (삭제할 때 필요)
+  user_id: number; // 북마크/좋아요를 한 사용자 id (= 로그인한 나)
+  createdAt: string;
+}
+
+// user 타입 북마크: 내가 북마크 한 "사용자" 목록
+export interface UserBookmarkItem extends BaseBookmarkItem {
+  user: UserInfo; // 북마크 대상 사용자(작가)
+}
+
+// post 타입 좋아요: 내가 좋아요 한 "게시글" 목록
+export interface PostTargetBookmark extends BaseBookmarkItem {
+  post: PostItem; // 좋아요 대상 게시글
+}
+
+// 사용자가 북마크한 리스트
+export type UserBookmarkListRes = {
+  ok: 1;
+  item: UserBookmarkItem[];
+};
+
+// 북마크, 좋아요 추가 응답
+export type BookmarkCreateRes =
+  | {
+      ok: 1;
+      item: UserBookmarkItem;
+    }
+  | APIError;
+
+// 북마크, 좋아요 삭제
+export type BookmarkDeleteRes =
+  | {
+      ok: 1;
+    }
+  | APIError;
+
+export interface RecentPost {
+  id: number; // 게시글 id
+  title: string; // 게시글 제목
+  thumbnail: string; // 썸네일 이미지 url
+  authorId: number; // 작성자 id
+}
+//북마크
+export interface Bookmark {
+  _id: number;
+  user_id: number;
+  user?: UserInfo;
+  post?: PostItem;
+}
+
 
 ```
